@@ -1,0 +1,20 @@
+strategy:
+  strategy_id: trend_vwap_filter
+  mechanism: hybrid
+  symbols: ["SPY"]
+  timeframe: "5min"
+
+regime:
+  enabled: true
+  allowed_regimes: ["TRENDING_UP", "TRENDING_DOWN"]
+
+session:
+  time_start: "10:00"
+  time_end: "15:30"
+  force_close_time: "15:45"
+
+trend:
+  ema_fast: 9
+  ema_slow: 21
+  trailing_atr_mult: 2.0
+  tp_ratio: 2.0

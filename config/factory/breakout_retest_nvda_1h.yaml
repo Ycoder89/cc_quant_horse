@@ -1,0 +1,23 @@
+# config/factory/breakout_retest_nvda_1h.yaml
+# =============================================================================
+# T11 — 突破回踩策略 NVDA 1H
+# 工厂扫描结果：Sharpe=1.219，176笔，WR=60.8%，MDD=0.7%
+# 逻辑：突破近期高低点后等待回踩确认，EOD平仓
+# force_close_time: "15:00" ET（最后完整正规交易1H bar开盘时间）
+# =============================================================================
+
+strategy:
+  strategy_id: breakout_retest_nvda_1h
+  symbols: ["NVDA"]
+  timeframe: "1hour"
+
+session:
+  time_start: "09:45"
+  time_end: "15:00"
+  force_close_time: "15:00"
+
+params:
+  tp_ratio: 2.0
+  sl_ratio: 1.0
+  lookback: 20
+  retest_tolerance: 0.003

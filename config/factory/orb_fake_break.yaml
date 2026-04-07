@@ -1,0 +1,21 @@
+strategy:
+  strategy_id: orb_fake_break
+  mechanism: liquidity
+  symbols: ["SPY"]
+  timeframe: "5min"
+
+regime:
+  enabled: true
+  allowed_regimes: ["RANGING", "TRENDING_UP", "TRENDING_DOWN"]
+
+session:
+  time_start: "09:45"
+  time_end: "11:30"
+  force_close_time: "15:45"
+
+liquidity:
+  sl_ratio: 1.0
+  tp_ratio: 2.0
+
+orb:
+  or_minutes: 15

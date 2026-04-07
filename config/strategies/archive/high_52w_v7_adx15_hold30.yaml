@@ -1,0 +1,21 @@
+strategy:
+  name: high_52w
+  timeframe: "1hour"
+  bar_buffer_size: 1500
+entry:
+  lookback_days: 252
+  min_daily_bars_required: 60
+  adx_period: 14
+  adx_min: 15.0
+  h1_ema_period: 20
+  max_entry_wait_days: 3
+  signal_cancel_pct: 0.03
+exit:
+  atr_period: 5
+  atr_stop_mult: 1.5
+  trailing_ma_period: 20
+  max_hold_days: 30
+portfolio:
+  max_open_positions: 5
+  allow_short: false
+stock_pool: [ORCL, NOW, PLTR, SNOW, NET, FTNT, AVGO, TSM, AMD, SMCI]

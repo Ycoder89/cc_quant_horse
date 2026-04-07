@@ -1,0 +1,72 @@
+# =============================================================================
+# ORB (Opening Range Breakout) 策略参数 — 多标的 Paper Testing 版
+# 目的：提升 Paper Trading 信号频率，覆盖多标的事件流（非生产优化配置）
+# 标的：TSLA, NVDA, COIN（三只高波动股，每天均可能触发 0-3 次开仓）
+# 时间框架：5分钟K线
+#
+# 注意：
+#   - NVDA / COIN 的 ORB 历史回测不及 TSLA，此配置目的是 Paper Testing 找 Bug
+#   - 三只股票共用同一参数，若调参请针对各标的单独创建 yaml
+# =============================================================================
+
+strategy:
+  name: "orb_multi_5min"
+  symbols: ["TSLA", "NVDA", "COIN"]
+  timeframe: "5min"
+  enabled: true
+
+# ---------------------------------------------------------------------------
+# ORB 核心参数（折中参数，适合高波动个股）
+# ---------------------------------------------------------------------------
+orb:
+  # 45分钟开盘区间（9:30-10:15）
+  orb_window_minutes: 45
+
+  # 突破确认 buffer：15% ORB 区间（高波动股，过滤假突破）
+  breakout_buffer_pct: 0.15
+
+  # 成交量过滤（关闭，避免在 Paper Testing 中过度过滤信号）
+  volume_filter_enabled: false
+  volume_lookback: 20
+  volume_multiplier: 1.2
+
+  # 方向偏向：只做多（Paper Testing 期间只做多，降低风险）
+  long_only_mode: true
+
+  # 日内趋势过滤（EMA 方向确认）
+  trend_filter_enabled: true
+  trend_ema_period: 20
+
+  # ADX 过滤
+  adx_filter_enabled: true
+  adx_period: 14
+  adx_threshold: 20
+
+# ---------------------------------------------------------------------------
+# 止损 / 止盈
+# ---------------------------------------------------------------------------
+exit:
+  stop_style: "midline_or_fraction"
+
+  # 止损宽度：0.8x ORB 区间
+  stop_fraction_width: 0.8
+
+  # 止盈：3.0x 风险
+  partial_tp_risk_ratio: 3.0
+  partial_tp_size_pct: 0.5
+
+  # 移动止损
+  trailing_stop_enabled: true
+  trailing_stop_ema_period: 9
+
+  # 强制平仓时间
+  force_close_minutes_before_close: 15
+
+# ---------------------------------------------------------------------------
+# 交易时间窗口（东部时间 ET）
+# ---------------------------------------------------------------------------
+session:
+  market_open: "09:30"
+  orb_end: "10:15"           # 45分钟窗口结束
+  no_new_entry_after: "15:45"
+  market_close: "16:00"

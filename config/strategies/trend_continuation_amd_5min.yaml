@@ -1,0 +1,30 @@
+# 尾盘趋势延续策略 — AMD 5min 版（T10）
+# 工厂扫描 Sharpe=0.818（TrendCont baseline × AMD 5min）
+# 参数与 TSLA 版完全相同，仅标的不同
+
+strategy:
+  name: "trend_continuation_amd"
+  symbols: ["AMD"]
+  timeframe: "5min"
+  enabled: true
+
+entry:
+  entry_time: "14:30"
+  entry_deadline: "15:00"
+  long_only: false
+  min_vwap_dev: 0.1
+
+trend:
+  day_range_atr_mult: 1.0
+  atr_lookback: 5
+
+exit:
+  # 止损 = VWAP 反向 stop_atr_mult × 当日振幅
+  # 0.3x ATR（工厂扫描 Sharpe=0.818，参数与 TSLA 版统一；不设止盈，依赖 EOD 平仓 15:55 ET）
+  stop_atr_mult: 0.3
+
+filters:
+  regime_filter_enabled: true  # 注意：此键策略代码不读取，过滤器由 regime_skip_regimes 非空触发
+  regime_skip_regimes:
+    - "RANGING"
+    - "PANIC"

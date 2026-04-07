@@ -1,0 +1,22 @@
+# config/factory/momentum_open_only_tsla_1h.yaml
+# =============================================================================
+# T10 — 开盘动量策略 TSLA 1H
+# 工厂扫描结果：Sharpe=1.519，531笔，WR=50.8%，MDD=2.4%
+# 逻辑：开盘首个1H bar动量突破，前一日高低点构建水平，EOD平仓
+# force_close_time: "15:00" ET（最后完整正规交易1H bar开盘时间，MechanismBase自动转ET）
+# =============================================================================
+
+strategy:
+  strategy_id: momentum_open_only_tsla_1h
+  symbols: ["TSLA"]
+  timeframe: "1hour"
+
+session:
+  time_start: "09:45"
+  time_end: "15:00"
+  force_close_time: "15:00"
+
+params:
+  tp_ratio: 2.0
+  sl_ratio: 1.0
+  gap_threshold: 0.005

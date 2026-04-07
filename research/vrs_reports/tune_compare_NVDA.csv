@@ -1,0 +1,4 @@
+Symbol,Window,Label,Total Return %,Annual Return %,Sharpe,MDD %,Trades
+NVDA,18m3m,18月训练/3月测试,45.53,11.31,1.01,-17.48,272
+NVDA,24m6m,24月训练/6月测试（当前基准）,51.08,14.79,1.33,-14.24,249
+NVDA,36m6m,36月训练/6月测试,26.66,12.58,1.02,-11.06,165

@@ -1,0 +1,71 @@
+# =============================================================================
+# ORB (Opening Range Breakout) 策略参数 — TSLA 专用
+# 标的：TSLA（单股，高波动）
+# 时间框架：5分钟K线
+# 调优结果（2020-2025, TSLA 5min）：
+#   总收益 +16.97%（5年=+3.4%/年），MDD=6.60%，胜率 46.6%，PF=1.33
+# =============================================================================
+
+strategy:
+  name: "orb_tsla_5min"
+  symbols: ["TSLA"]
+  timeframe: "5min"
+  enabled: true
+
+# ---------------------------------------------------------------------------
+# ORB 核心参数
+# ---------------------------------------------------------------------------
+orb:
+  # 45分钟开盘区间（9:30-10:15）：TSLA 高波动需要更长时间形成稳定区间
+  orb_window_minutes: 45
+
+  # 突破确认 buffer：18% ORB 区间（高于 MES 的 5%，过滤假突破）
+  breakout_buffer_pct: 0.18
+
+  # 成交量过滤（TSLA 成交量大，可关闭避免过滤真突破）
+  volume_filter_enabled: false
+  volume_lookback: 20
+  volume_multiplier: 1.2
+
+  # 方向偏向：只做多头突破（TSLA 2020-2025 牛市期间，空头 ORB 是主要亏损来源）
+  # 设为 true 可过滤空头假突破，预期从 +3.4%/年 → +5-6%/年
+  long_only_mode: true
+
+  # 日内趋势过滤（EMA 方向确认）
+  trend_filter_enabled: true
+  trend_ema_period: 20
+
+  # ADX 过滤（TSLA 高波动，ADX 经常 > 20，保持开启）
+  adx_filter_enabled: true
+  adx_period: 14
+  adx_threshold: 20
+
+# ---------------------------------------------------------------------------
+# 止损 / 止盈（TSLA 高波动专用参数）
+# ---------------------------------------------------------------------------
+exit:
+  # 止损风格
+  stop_style: "midline_or_fraction"
+
+  # 止损宽度：0.8x ORB 区间（比 MES 的 0.6x 更宽，适应高波动）
+  stop_fraction_width: 0.8
+
+  # 止盈：3.0x 风险（比 MES 的 2.5x 更高，高波动需要更高盈亏比）
+  partial_tp_risk_ratio: 3.0
+  partial_tp_size_pct: 0.5
+
+  # 移动止损
+  trailing_stop_enabled: true
+  trailing_stop_ema_period: 9
+
+  # 强制平仓时间
+  force_close_minutes_before_close: 15
+
+# ---------------------------------------------------------------------------
+# 交易时间窗口（东部时间 ET）
+# ---------------------------------------------------------------------------
+session:
+  market_open: "09:30"
+  orb_end: "10:15"           # 45分钟窗口结束
+  no_new_entry_after: "15:45"
+  market_close: "16:00"

@@ -1,0 +1,13 @@
+strategy:
+  strategy_id: vwap_midday
+  symbols: ["SPY"]
+  timeframe: "5min"
+
+session:
+  time_start: "09:45"
+  time_end: "15:30"
+  force_close_time: "15:45"
+
+params:
+  tp_ratio: 2.0
+  sl_ratio: 1.0

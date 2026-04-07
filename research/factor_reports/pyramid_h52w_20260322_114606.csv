@@ -1,0 +1,5 @@
+strategy,config_label,annual_return,total_return,max_drawdown,sharpe_ratio,win_rate,profit_factor,total_trades,avg_trade_pnl
+h52w,no_pyramid,0.004951,0.026080,0.115500,0.894,0.2708,2.900,96,16.08
+h52w,pyramid_basic,-0.011043,-0.056241,0.154200,-2.141,0.6396,0.546,394,-2.11
+h52w,pyramid_conservative,-0.007009,-0.036000,0.112400,-1.398,0.6633,0.524,297,2.74
+h52w,pyramid_aggressive,-0.003310,-0.017137,0.099900,-0.499,0.6840,0.523,462,7.40

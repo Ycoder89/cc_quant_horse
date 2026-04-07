@@ -1,0 +1,66 @@
+# =============================================================================
+# ORB (Opening Range Breakout) 策略参数
+# 标的：MES / ES（优先 MES）
+# 时间框架：1分钟K线
+# =============================================================================
+
+strategy:
+  name: "orb_mes_1min"
+  symbols: ["MES"]
+  timeframe: "1min"
+  enabled: true
+
+# ---------------------------------------------------------------------------
+# ORB 核心参数（与旧系统 DT_ES_NQ_orb_backtesting.py 保持一致）
+# ---------------------------------------------------------------------------
+orb:
+  # 开盘区间窗口（分钟）：9:30 开始，前 N 分钟形成 ORB 高低点
+  orb_window_minutes: 30      # 调优结果：30 > 15（更稳定的区间形成）
+
+  # 突破确认 buffer（占 ORB 区间的百分比）
+  # 避免假突破，价格需超出 ORB 高/低 × buffer 才触发信号
+  breakout_buffer_pct: 0.05   # 5%（调优确认最优）
+
+  # 成交量过滤：突破那根K线的成交量 > 过去 N 根均量 × 倍数
+  volume_filter_enabled: false
+  volume_lookback: 20         # 过去 20 根 K 线均量
+  volume_multiplier: 1.2      # 1.2 倍均量
+
+  # 日内趋势过滤（可选）
+  # 用 EMA 判断大趋势，只做顺势方向
+  trend_filter_enabled: true
+  trend_ema_period: 20
+
+  # ADX 过滤（趋势强度）
+  adx_filter_enabled: true
+  adx_period: 14
+  adx_threshold: 20           # ADX > 20 才开仓
+
+# ---------------------------------------------------------------------------
+# 止损 / 止盈
+# ---------------------------------------------------------------------------
+exit:
+  # 止损风格: midline_only | fraction_only | midline_or_fraction
+  stop_style: "midline_or_fraction"
+  # 止损宽度：ORB 区间的比例（fraction_only 或 midline_or_fraction 模式生效）
+  stop_fraction_width: 0.6    # 调优结果：0.6 > 0.5（给予更多止损空间）
+
+  # 第一目标：风险的 2.5 倍（部分止盈）
+  partial_tp_risk_ratio: 2.5  # 2.5R（调优结果：2.5 > 1.5，PF=1.43）
+  partial_tp_size_pct: 0.5    # 平掉 50% 仓位
+
+  # 第二目标：移动止损（EMA 追踪）
+  trailing_stop_enabled: true
+  trailing_stop_ema_period: 9
+
+  # 强制平仓时间（分钟，距离收盘前）
+  force_close_minutes_before_close: 15
+
+# ---------------------------------------------------------------------------
+# 交易时间窗口（东部时间 ET）
+# ---------------------------------------------------------------------------
+session:
+  market_open: "09:30"
+  orb_end: "10:00"           # 窗口 30 分钟时为 10:00
+  no_new_entry_after: "15:45" # 15:45 之后不开新仓
+  market_close: "16:00"

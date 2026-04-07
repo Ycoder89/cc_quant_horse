@@ -1,0 +1,28 @@
+# config/factory/trend_vwap_filter_nvda_1h.yaml
+# =============================================================================
+# T12 — 趋势+VWAP过滤策略 NVDA 1H
+# 工厂扫描结果：Sharpe=1.006，347笔，WR=57.9%，MDD=1.5%
+# 逻辑：EMA趋势方向 + VWAP确认入场，EOD平仓
+# force_close_time: "15:00" ET（最后完整正规交易1H bar开盘时间）
+# =============================================================================
+
+strategy:
+  strategy_id: trend_vwap_filter_nvda_1h
+  mechanism: hybrid
+  symbols: ["NVDA"]
+  timeframe: "1hour"
+
+regime:
+  enabled: true
+  allowed_regimes: ["TRENDING_UP", "TRENDING_DOWN"]
+
+session:
+  time_start: "10:00"
+  time_end: "15:00"
+  force_close_time: "15:00"
+
+trend:
+  ema_fast: 9
+  ema_slow: 21
+  trailing_atr_mult: 2.0
+  tp_ratio: 2.0

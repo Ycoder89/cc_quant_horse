@@ -1,0 +1,5 @@
+strategy,config_label,annual_return,total_return,max_drawdown,sharpe_ratio,win_rate,profit_factor,total_trades,avg_trade_pnl
+vwap,no_pyramid,0.020801,0.023494,0.033800,0.274,0.4953,1.196,212,14.05
+vwap,pyramid_basic,0.021036,0.023760,0.023800,0.336,0.4929,1.243,211,13.92
+vwap,pyramid_conservative,0.028205,0.031871,0.023900,0.413,0.4953,1.278,212,17.79
+vwap,pyramid_aggressive,0.026334,0.029754,0.017500,0.466,0.4926,1.335,203,17.15

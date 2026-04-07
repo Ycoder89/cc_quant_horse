@@ -1,0 +1,21 @@
+strategy:
+  strategy_id: orb_basic
+  mechanism: breakout
+  symbols: ["SPY"]
+  timeframe: "5min"
+
+regime:
+  enabled: true
+  allowed_regimes: ["TRENDING_UP", "TRENDING_DOWN", "HIGH_VOL"]
+
+session:
+  time_start: "09:45"
+  time_end: "11:00"
+  force_close_time: "15:45"
+
+breakout:
+  tp_ratio: 2.0
+  sl_ratio: 1.0
+
+orb:
+  or_minutes: 15

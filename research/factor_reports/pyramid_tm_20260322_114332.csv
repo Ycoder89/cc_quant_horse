@@ -1,0 +1,5 @@
+strategy,config_label,annual_return,total_return,max_drawdown,sharpe_ratio,win_rate,profit_factor,total_trades,avg_trade_pnl
+tm,no_pyramid,0.012137,0.064909,0.128400,1.855,0.4479,1.636,96,86.04
+tm,pyramid_basic,0.020394,0.110980,0.269100,1.535,0.6943,0.717,350,40.36
+tm,pyramid_conservative,0.013025,0.069786,0.189900,1.415,0.7082,0.587,281,34.30
+tm,pyramid_aggressive,-0.002521,-0.013072,0.121300,-0.256,0.6693,0.517,378,2.67

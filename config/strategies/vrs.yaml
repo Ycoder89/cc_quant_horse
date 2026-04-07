@@ -1,0 +1,157 @@
+# =============================================================================
+# vrs.yaml — 波动率状态切换策略（Volatility Regime Switching）
+#
+# 第40天（2026-03-21）初始化
+# 参数来源：最后一个 36/6 WFA 训练窗口（2022-07-01 ~ 2025-06-30）最优参数
+#           通过 research/run_vrs_extract_params.py 提取
+#
+# 下次参数刷新：2026-09-21（每 6 个月）
+#   刷新命令：python research/run_vrs_tune.py --mode main
+#             → 读取 research/vrs_reports/best_params_36m.json
+#             → 手动更新本文件 symbol_params 节
+#
+# 三种市场状态子策略：
+#   State 0（低波动）  ← ATR% < 33rd 分位数 → 通道突破趋势跟踪
+#   State 1（中波动）  ← 33rd ≤ ATR% < 66th   → RSI 均值回归
+#   State 2（高波动）  ← ATR% ≥ 66th           → K 线幅度逆势反转
+#
+# 注意：训练期 Sharpe < 0.5 的 state 设为 null（策略自动跳过该 state）
+# =============================================================================
+
+strategy:
+  name: vrs
+  timeframe: "1hour"        # 1H K 线
+  bar_buffer_size: 500      # 含预热所需历史（315 + 缓冲）
+
+# ── 状态分类参数 ─────────────────────────────────────────────────────────────
+state_classification:
+  vol_state_lookback: 315   # ATR% 滚动分位数窗口（约 315 根 1H ≈ 1个季度）
+  atr_period: 5             # ATR 计算周期（与 vrs_validation.py 保持一致）
+  trend_ema_period: 50      # 趋势过滤 EMA 周期（close > EMA50 才做多）
+  min_bars_required: 335    # 预热所需最少 K 线数（315 + atr_period + 余量）
+
+# ── 资金管理 ─────────────────────────────────────────────────────────────────
+portfolio:
+  risk_per_trade_pct: 0.02  # 单笔风险 2%（与 vrs_validation.py 的 RISK_PER_TRADE_PCT 一致）
+  max_open_positions: 3     # 同时最多持有 3 只（5 只股票池，分散控制）
+  allow_short: false        # 只做多（long_only，趋势过滤：close > EMA50）
+
+# ── 每标的最优参数（训练期 2022-07-01 ~ 2025-06-30，36/6 WFA 最后窗口）────────
+#
+# 训练期各 state 最佳 Sharpe：
+#   NVDA: state0=1.82 state1=1.30 state2=1.99  ← 三状态均强
+#   MU:   state0=1.70 state1=0.18 state2=1.15  ← state1 弱（<0.5，禁用）
+#   PLTR: state0=1.15 state1=1.08 state2=1.28  ← 三状态均强
+#   BA:   state0=0.84 state1=1.48 state2=0.87  ← state1 主力
+#   BABA: state0=0.47 state1=0.98 state2=0.98  ← state0 弱（<0.5，禁用）
+# ---------------------------------------------------------------------------
+symbol_params:
+  NVDA:
+    state0:   # 低波动·通道突破（训练 Sharpe=1.82）
+      n_entry: 10
+      n_exit: 5
+      atr_multiplier: 2.0
+      rr_ratio: 2.0
+      max_bars_in_trade: 13
+    state1:   # 中波动·RSI 均值回归（训练 Sharpe=1.30）
+      rsi_period: 7
+      rsi_low: 25
+      rsi_high: 80
+      atr_multiplier: 3.0
+      rr_ratio: 2.5
+      max_bars_in_trade: 13
+    state2:   # 高波动·K 线反转（训练 Sharpe=1.99）
+      entry_threshold: -0.008
+      exit_threshold: 0.008
+      atr_multiplier: 2.0
+      rr_ratio: 1.5
+      max_bars_in_trade: 13
+
+  MU:
+    state0:   # 低波动·通道突破（训练 Sharpe=1.70）
+      n_entry: 5
+      n_exit: 3
+      atr_multiplier: 2.0
+      rr_ratio: 3.0
+      max_bars_in_trade: 7
+    state1: ~   # ← 禁用（训练 Sharpe=0.18，低于 0.5 阈值）
+    state2:   # 高波动·K 线反转（训练 Sharpe=1.15）
+      entry_threshold: -0.008
+      exit_threshold: 0.008
+      atr_multiplier: 2.0
+      rr_ratio: 2.0
+      max_bars_in_trade: 13
+
+  PLTR:
+    state0:   # 低波动·通道突破（训练 Sharpe=1.15）
+      n_entry: 10
+      n_exit: 8
+      atr_multiplier: 3.0
+      rr_ratio: 3.0
+      max_bars_in_trade: 20
+    state1:   # 中波动·RSI 均值回归（训练 Sharpe=1.08）
+      rsi_period: 7
+      rsi_low: 20
+      rsi_high: 70
+      atr_multiplier: 3.0
+      rr_ratio: 1.5
+      max_bars_in_trade: 7
+    state2:   # 高波动·K 线反转（训练 Sharpe=1.28）
+      entry_threshold: -0.008
+      exit_threshold: 0.012
+      atr_multiplier: 3.0
+      rr_ratio: 2.5
+      max_bars_in_trade: 7
+
+  BA:
+    state0:   # 低波动·通道突破（训练 Sharpe=0.84）
+      n_entry: 5
+      n_exit: 3
+      atr_multiplier: 2.0
+      rr_ratio: 2.0
+      max_bars_in_trade: 13
+    state1:   # 中波动·RSI 均值回归（训练 Sharpe=1.48，BA 主力 state）
+      rsi_period: 3
+      rsi_low: 30
+      rsi_high: 70
+      atr_multiplier: 3.0
+      rr_ratio: 1.5
+      max_bars_in_trade: 13
+    state2:   # 高波动·K 线反转（训练 Sharpe=0.87）
+      entry_threshold: -0.008
+      exit_threshold: 0.016
+      atr_multiplier: 2.0
+      rr_ratio: 1.5
+      max_bars_in_trade: 13
+
+  BABA:
+    state0: ~   # ← 禁用（训练 Sharpe=0.47，低于 0.5 阈值）
+    state1:   # 中波动·RSI 均值回归（训练 Sharpe=0.98）
+      rsi_period: 7
+      rsi_low: 25
+      rsi_high: 70
+      atr_multiplier: 2.0
+      rr_ratio: 1.5
+      max_bars_in_trade: 13
+    state2:   # 高波动·K 线反转（训练 Sharpe=0.98）
+      entry_threshold: -0.012
+      exit_threshold: 0.008
+      atr_multiplier: 2.0
+      rr_ratio: 2.5
+      max_bars_in_trade: 13
+
+# ── 5 只标的股票池 ────────────────────────────────────────────────────────────
+#
+# 筛选依据（第39-40天 VRS 大池筛选 + 参数打磨）：
+#   全部通过：OOS WFA Sharpe ≥ 0.8，MDD > -15%，交易 ≥ 20 笔
+#   36/6 窗口组合 Sharpe=2.19，MDD=-1.94%（三窗口均满足移植阈值）
+#   MSFT 已剔除（三窗口 Sharpe 均 < 0.6，贡献极弱）
+#
+# 下次筛选：2026-09（python research/run_vrs_validation.py）
+# ---------------------------------------------------------------------------
+stock_pool:
+  - NVDA    # Sharpe@36/6=1.02，年化+12.6%，MDD=-11.1%
+  - MU      # Sharpe@36/6=1.21，年化+16.0%，MDD= -8.9%
+  - PLTR    # Sharpe@36/6=0.80，年化+11.3%，MDD= -8.3%
+  - BA      # Sharpe@36/6=1.24，年化+ 8.3%，MDD= -4.2%
+  - BABA    # Sharpe@36/6=1.59，年化+15.3%，MDD= -2.5%

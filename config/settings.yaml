@@ -1,0 +1,301 @@
+# =============================================================================
+# cc_quant_horse — 主配置文件
+# 规则：代码中禁止硬编码任何参数，全部从此文件读取
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# Interactive Brokers 连接
+# ---------------------------------------------------------------------------
+ib:
+  host: "127.0.0.1"
+  port: 7497          # Paper Trading: 7497 | Live Trading: 7496
+  client_id: 1
+  timeout: 30         # 连接超时（秒）
+  readonly: false     # 只读模式（调试用）
+
+# ---------------------------------------------------------------------------
+# 数据库路径（相对项目根目录）
+# ---------------------------------------------------------------------------
+database:
+  futures_path: "data/db/futures_data.db"
+  stocks_path:  "data/db/stocks_data.db"
+
+# ---------------------------------------------------------------------------
+# 账户
+# ---------------------------------------------------------------------------
+account:
+  initial_equity: 100000
+  currency: "USD"
+  mode: "paper"   # paper | live
+
+# ---------------------------------------------------------------------------
+# 交易标的（优先级：期货 > ETF）
+# ---------------------------------------------------------------------------
+symbols:
+  futures:
+    - symbol: "MES"
+      exchange: "CME"
+      currency: "USD"
+      multiplier: 5       # 合约乘数（MES = $5/点）
+      tick_size: 0.25
+      tick_value: 1.25    # 每跳 $1.25
+    - symbol: "ES"
+      exchange: "CME"
+      currency: "USD"
+      multiplier: 50
+      tick_size: 0.25
+      tick_value: 12.50
+    - symbol: "MNQ"
+      exchange: "CME"
+      currency: "USD"
+      multiplier: 2
+      tick_size: 0.25
+      tick_value: 0.50
+    - symbol: "NQ"
+      exchange: "CME"
+      currency: "USD"
+      multiplier: 20
+      tick_size: 0.25
+      tick_value: 5.00
+
+  etf:
+    # 主要 ETF
+    - symbol: "SPY"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "QQQ"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "IWM"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "TQQQ"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "TNA"
+      exchange: "SMART"
+      currency: "USD"
+    # 加密 ETF
+    - symbol: "IBIT"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "ETHA"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "BITX"
+      exchange: "SMART"
+      currency: "USD"
+    # 科技龙头
+    - symbol: "AAPL"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "MSFT"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "NVDA"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "GOOG"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "AMZN"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "META"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "TSLA"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "AVGO"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "AMD"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "TSM"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "ORCL"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "NOW"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "PLTR"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "SMCI"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "SNOW"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "INTC"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "BA"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "BABA"
+      exchange: "SMART"
+      currency: "USD"
+    # 消费/医疗/其他
+    - symbol: "WMT"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "COST"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "UNH"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "LULU"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "NET"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "FTNT"
+      exchange: "SMART"
+      currency: "USD"
+    # 云安全/半导体（TM/High52W 策略池 - 第30天补充）
+    - symbol: "DDOG"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "ZS"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "CRWD"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "OKTA"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "MU"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "QCOM"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "MRVL"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "MSTR"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "VST"
+      exchange: "SMART"
+      currency: "USD"
+    # 高波动/新上市
+    - symbol: "COIN"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "HOOD"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "RDDT"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "UPST"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "SBET"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "CRCL"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "CRWV"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "FIG"
+      exchange: "SMART"
+      currency: "USD"
+    - symbol: "JD"
+      exchange: "SMART"
+      currency: "USD"
+
+  indices:
+    - symbol: "VIX"
+      exchange: "CBOE"
+      currency: "USD"
+      sec_type: "IND"
+    - symbol: "VVIX"
+      exchange: "CBOE"
+      currency: "USD"
+      sec_type: "IND"
+    - symbol: "SKEW"
+      exchange: "CBOE"
+      currency: "USD"
+      sec_type: "IND"
+    - symbol: "SPX"
+    - symbol: "NDX"
+    - symbol: "RUT"
+    - symbol: "INDU"
+
+# ---------------------------------------------------------------------------
+# 数据下载设置
+# ---------------------------------------------------------------------------
+download:
+  futures:
+    active_months_before_expiry: 90   # 提前多少天开始下载即将到期合约
+    timeframes:
+      - "1 min"
+      - "5 mins"
+      - "1 day"
+    symbols: ["MES", "ES", "MNQ", "NQ"]
+
+  stocks:
+    timeframes:
+      - "1 day"
+      - "1 hour"
+      - "15 mins"
+      - "5 mins"
+      - "1 min"
+    symbols: ["SPY", "QQQ", "IWM"]  # 仅作文档参考，实际下载列表见 symbols.etf/indices
+
+# ---------------------------------------------------------------------------
+# 日志
+# ---------------------------------------------------------------------------
+logging:
+  level: "INFO"         # DEBUG | INFO | WARNING | ERROR
+  file: "logs/trading.log"
+  rotation: "midnight"  # 每日轮转
+  backup_count: 30      # 保留最近 30 天
+  format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+
+# ---------------------------------------------------------------------------
+# 监控与运营（阶段四）
+# ---------------------------------------------------------------------------
+monitoring:
+  # 交易日志数据库
+  trade_log_db: "data/db/trade_log.db"
+
+  # 终端看板
+  dashboard_enabled: true
+  dashboard_refresh_bars: 1     # 每 N 根K线刷新一次看板
+
+  # 每日报告
+  daily_reports_dir: "results/daily"
+
+  # 邮件告警
+  alert:
+    enabled: false              # 设为 true 启用邮件告警
+    smtp_host: ""               # 例: smtp.gmail.com
+    smtp_port: 587
+    smtp_user: ""
+    smtp_pass: ""               # Gmail 需使用应用专用密码
+    from_addr: ""
+    to_addrs: []                # 接收告警的邮箱列表
+    use_tls: true
+
+# ---------------------------------------------------------------------------
+# 回测默认设置
+# ---------------------------------------------------------------------------
+backtest:
+  commission_per_contract: 2.05   # 期货每手手续费（USD，参考 IB MES 费率）
+  commission_per_share: 0.005     # 股票每股手续费（USD，参考 IB US 股票费率）
+  commission_min_per_order: 1.0   # 每单最低手续费（USD）
+  slippage_ticks: 1               # 滑点（跳数）
+  results_dir: "results/"
